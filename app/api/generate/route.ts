@@ -11,6 +11,7 @@ export async function POST(req: Request) {
   const r = {
     description: text(b.description, 1500), lyrics: text(b.lyrics, 2000), voice: text(b.voice, 60),
     mood: text(b.mood, 60), tempo: text(b.tempo, 30), echo: text(b.echo, 30), choir: !!b.choir,
+    dialect: text(b.dialect, 40) || "Classical Arabic (Fusha)",
     seconds: Math.min(120, Math.max(10, Number(b.seconds) || 30)),
   };
   if (!r.description && !r.lyrics) return fail("اكتب وصفاً أو كلمات أولاً.", 400);

@@ -1,10 +1,24 @@
 name: CI
-on: [push, pull_request, workflow_dispatch]
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Unzip project
+        run: |
+          if [ ! -f package.json ]; then
+            ls *.zip || { echo "::error::ارفع watar-ai.zip أولاً"; exit 1; }
+            unzip -o *.zip -x '.github/*'
+            rm *.zip
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add -A
+            git commit -m "unzip project"
+            git push
+          fi
       - uses: actions/setup-node@v5
         with:
           node-version: 22
